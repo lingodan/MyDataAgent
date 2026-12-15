@@ -1,0 +1,243 @@
+.settings-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.settings-loading {
+  color: var(--muted);
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-card h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.settings-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.settings-label {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-path-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fbfdff, #f5f9ff);
+}
+
+.settings-path {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eef3fa;
+  color: #17325a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.settings-path-note {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 18px;
+  align-items: start;
+}
+
+.settings-field-wide {
+  grid-column: 1 / -1;
+}
+
+.settings-ai-form .field {
+  margin-bottom: 12px;
+}
+
+.settings-form-grid .field select,
+.settings-form-grid .field input {
+  width: 100%;
+}
+
+.settings-form-grid .field select {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fbfdff;
+  min-height: 42px;
+}
+
+.settings-form-grid .field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.12);
+}
+
+.settings-form-grid .field input {
+  width: 100%;
+}
+
+.settings-form-grid .hint {
+  margin-top: 0;
+  font-weight: 400;
+}
+
+.settings-actions {
+  align-items: flex-start;
+}
+
+.settings-actions .muted {
+  flex: 1 1 320px;
+}
+
+.settings-explain {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8fafd;
+}
+
+.settings-explain ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #4b5a73;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.settings-explain li {
+  overflow-wrap: anywhere;
+}
+
+.settings-provider-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: #fbfdff;
+}
+
+.settings-provider-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.settings-provider-head .muted {
+  margin-top: 3px;
+}
+
+.settings-provider-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.settings-provider-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-provider-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.settings-provider-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.settings-empty {
+  margin: 4px 0 0;
+}
+
+.settings-privacy {
+  background: #f4f8ff;
+  border-color: #d5e4f8;
+}
+
+.danger-ghost {
+  color: #8e2222;
+  border-color: #efc8c8;
+}
+
+.danger-ghost:hover:not(:disabled) {
+  border-color: #dc9c9c;
+  background: #fff7f7;
+}
+
+@media (max-width: 860px) {
+  .settings-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-field-wide {
+    grid-column: auto;
+  }
+
+  .settings-badges {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .settings-card {
+    padding: 16px;
+  }
+
+  .settings-actions .button {
+    width: 100%;
+  }
+
+  .settings-provider-item {
+    padding: 10px;
+  }
+}

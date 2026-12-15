@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.tsbuildinfo
+
+# Frontend build / dependencies
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Local runtime data (synthetic only; never commit business data)
+data/
+fixtures/
+*.parquet
+*.xlsx
+*.xls
+*.xlsm
+
+# Private model provider configuration (may contain API keys)
+config/models.local.toml
+config/*.local.toml
+
+# Legacy Java tooling (the active implementation is Python)
+.m2repo/
+target/
+
+# Tooling
+.DS_Store
+.idea/
+.vscode/
+*.log
+npm-debug.log*

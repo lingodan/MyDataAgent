@@ -1,0 +1,42 @@
+# K1-Data optional natural-language-to-SQL configuration.
+#
+# Copy this file to config/models.local.toml (ignored by git), or keep the real
+# file outside iCloud and point to it with:
+#
+#   export K1_MODELS_CONFIG="$HOME/.config/k1-data/models.toml"
+#
+# The app, manual SQL editing and query execution work normally without this
+# file. Natural-language SQL sends only the question and synthetic dataset_N
+# aliases with column names and DuckDB types. The separate AI analysis tab
+# sends the question plus locally computed aggregate statistics (row counts,
+# completeness, distinct counts, numeric summaries, date bounds), never raw
+# rows, identifiers, category values, long text/health content, dataset names,
+# file names or query results. Both features reuse this provider configuration.
+
+default_provider = "deepseek"
+
+[providers.deepseek]
+label = "DeepSeek"
+base_url = "https://api.deepseek.com"
+model = "deepseek-flash"
+# Prefer an environment variable so the secret is not stored in the file:
+api_key_env = "DEEPSEEK_API_KEY"
+# Or put the key directly in this private local file (never commit it):
+# api_key = "sk-..."
+timeout_seconds = 30
+
+[providers.minimax]
+label = "MiniMax"
+base_url = "https://api.minimax.io/v1"
+model = "MiniMax-M3.1-Flash"
+api_key_env = "MINIMAX_API_KEY"
+# api_key = "..."
+timeout_seconds = 30
+
+# Any additional OpenAI-compatible /chat/completions provider can be added.
+# [providers.my_provider]
+# label = "My Provider"
+# base_url = "https://example.com/v1"
+# model = "my-model"
+# api_key_env = "MY_PROVIDER_API_KEY"
+# timeout_seconds = 30
